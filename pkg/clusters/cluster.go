@@ -41,11 +41,21 @@ func New(id string) *Cluster {
 
 // NewTestClusterFromClient creates a Cluster from a given client.
 // Note that this method is meant for testing purposes only and it does not result in a fully functional Cluster.
-// Calling anything except Client() on the resulting Cluster is undefined and might lead to panics or unexpected behavior.
+// Calling anything except Client() and Cluster().GetClient() on the resulting Cluster is undefined and might lead to panics or unexpected behavior.
 func NewTestClusterFromClient(id string, cli client.Client) *Cluster {
 	c := &Cluster{}
 	c.InitializeID(id)
 	c.client = cli
+	clu, err := cluster.New(&rest.Config{}, func(o *cluster.Options) {
+		o.Scheme = cli.Scheme()
+		o.NewClient = func(*rest.Config, client.Options) (client.Client, error) {
+			return cli, nil
+		}
+	})
+	if err != nil {
+		panic(fmt.Errorf("failed to create test cluster representation for %q: %w", id, err))
+	}
+	c.cluster = clu
 	return c
 }
 
