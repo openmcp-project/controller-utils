@@ -22,7 +22,7 @@ require (
 	go.opentelemetry.io/proto/otlp v1.12.0
 	go.uber.org/zap v1.28.0
 	golang.org/x/exp v0.0.0-20261113113407-e3970619a1a4
-	google.golang.org/grpc v1.85.0
+	google.golang.org/grpc v1.86.0
 	gopkg.in/yaml.v3 v3.0.1
 	k8s.io/api v0.37.3
 	k8s.io/apiextensions-apiserver v0.37.3
